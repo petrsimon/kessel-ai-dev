@@ -84,7 +84,7 @@ objects:
         initContainers:
         - name: copy-home
           image: ${BOT_IMAGE}:${IMAGE_TAG}
-          command: ["bash", "-c", "cp -a --no-preserve=ownership,timestamps /home/botuser/. /mnt/home/"]
+          command: ["bash", "-c", "shopt -s dotglob; cp -a --no-preserve=ownership,timestamps /home/botuser/* /mnt/home/"]
           securityContext:
             runAsNonRoot: true
             readOnlyRootFilesystem: true
